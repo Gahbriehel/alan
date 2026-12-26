@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -71,6 +72,13 @@ function getArchSrc() {
 }
 
 const heading = "mb-6 text-[10px] font-medium uppercase tracking-[0.25em] text-white/40";
+
+// Cached so the page can be prerendered; refreshes daily to pick up the new year.
+async function CurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
 
 export function Footer() {
   return (
@@ -162,7 +170,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 py-5 text-[10px] text-white/45">
-          <p>© {new Date().getFullYear()} ALAN Events &amp; Weddings. All rights reserved.</p>
+          <p>© <CurrentYear /> ALAN Events &amp; Weddings. All rights reserved.</p>
           <p>Lagos · Abuja · Destination</p>
         </div>
       </div>
